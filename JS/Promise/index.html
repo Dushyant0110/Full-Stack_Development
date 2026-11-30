@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> 
+    <input type ="text" id="ui" placeholder="Enter something">
+    <p id="output" > Yatri Kripaya Dhyaan DE ...</p>
+    <script>
+        let input = document.getElementById("ui");
+        let p =document.getElementById("output");
+
+        input.addEventListener("input" , function(){
+            p.innerText = input.value;
+        });
+    </script>
+    
+</body>
+</html>
