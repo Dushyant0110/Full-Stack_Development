@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FocusBoard is a simple, responsive task manager." />
+  <title>FocusBoard — Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">STAY FOCUSED. GET THINGS DONE.</p>
+        <h1>FocusBoard</h1>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">🌙 Dark Mode</button>
+    </header>
+
+    <section class="composer-section" aria-label="Create a task">
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Task description</label>
+        <input type="text" id="task-input" maxlength="180" placeholder="What needs to be done?" autocomplete="off" required />
+        <label class="sr-only" for="priority-select">Task priority</label>
+        <select id="priority-select">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button class="add-button" type="submit">＋ Add Task</button>
+      </form>
+    </section>
+
+    <nav class="filter-bar" id="filter-bar" aria-label="Filter tasks">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+      <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active <span id="active-count">0</span></button>
+      <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed <span id="completed-count">0</span></button>
+    </nav>
+
+    <section class="task-section" aria-label="Your tasks">
+      <div class="section-heading">
+        <h2>Your tasks</h2>
+        <span id="visible-count" class="visible-count">0 items</span>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">✓</div>
+        <h3>Nothing here yet</h3>
+        <p>Add a task above and make today productive.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span id="task-counter">0 tasks remaining</span>
+      <button type="button" id="clear-completed" class="clear-button">Clear completed</button>
+    </footer>
+  </main>
+  <p class="page-note">Your tasks stay on this device, saved automatically.</p>
+</body>
+</html>

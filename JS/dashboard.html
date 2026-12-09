@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .menu a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 12px;
+      margin-bottom: 5px;
+      border-radius: 6px;
+    }
+
+    .menu a:hover,
+    .menu .active {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .admin {
+      margin-top: 350px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+    }
+
+    .header {
+      height: 64px;
+      background: wheat;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 25px;
+    }
+
+    .search {
+      border: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      width: 250px;
+      border-radius: 6px;
+      color: #94a3b8;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: wheat;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .card p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .card h2 {
+      margin: 8px 0;
+    }
+
+    .green {
+      color: #16a34a;
+      font-size: 12px;
+    }
+
+    /* Sections */
+    .row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .row-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background: wheat;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .box h3 {
+      margin-bottom: 15px;
+    }
+
+    /* Simple chart */
+    .chart {
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding-top: 20px;
+    }
+
+    .chart div {
+      flex: 1;
+      background: #4f46e5;
+      border-radius: 4px 4px 0 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 400px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 5px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+
+    th {
+      color: #64748b;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sidebar {
+        display: none;
+      }
+
+      .content {
+        padding: 15px;
+      }
+
+      .header {
+        padding: 0 15px;
+      }
+
+      .search {
+        width: 150px;
+      }
+
+      .cards,
+      .row,
+      .row-two {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">DushyantPanel</div>
+
+      <div class="menu">
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Analytics</a>
+        <a href="#">Users</a>
+        <a href="#">Orders</a>
+        <a href="#">Items</a>
+        <a href="#">Settings</a>
+      </div>
+
+      <div class="admin">
+        DUSHYANT
+        <br>
+        Admin
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="search">🔍 Search...</div>
+        <div>🔔 &nbsp; 👤</div>
+      </header>
+
+      <main class="content">
+
+        <h1>Dashboard</h1>
+        <p class="subtitle">A quick look at your business activity</p>
+
+        <!-- KPI Cards -->
+        <section class="cards">
+
+          <div class="card">
+            <p>Revenue Generated</p>
+            <h2>₹1,24,532</h2>
+            <span class="green">↑ 12% from last month</span>
+          </div>
+
+          <div class="card">
+            <p>Orders Placed</p>
+            <h2>892</h2>
+            <span class="green">↑ 8% from last month</span>
+          </div>
+
+          <div class="card">
+            <p>Active Buyers</p>
+            <h2>3,521</h2>
+            <span class="green">↑ 14% from last month</span>
+          </div>
+
+          <div class="card">
+            <p>Order Conversion</p>
+            <h2>4.2%</h2>
+            <span class="green">↑ 2% from last month</span>
+          </div>
+
+        </section>
+
+        <!-- Revenue + Orders -->
+        <section class="row">
+
+          <div class="box">
+            <h3>Revenue Trends</h3>
+            <p>₹1,24,532 &nbsp; <span class="green">↑ 12%</span></p>
+
+            <div class="chart">
+              <div style="height:30%"></div>
+              <div style="height:40%"></div>
+              <div style="height:35%"></div>
+              <div style="height:55%"></div>
+              <div style="height:50%"></div>
+              <div style="height:70%"></div>
+              <div style="height:65%"></div>
+              <div style="height:90%"></div>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Latest Orders</h3>
+
+            <div class="table-scroll">
+              <table>
+                <tr>
+                  <th>Buyer</th>
+                  <th>Order Value</th>
+                  <th>Order Status</th>
+                </tr>
+                <tr>
+                  <td>Rahul</td>
+                  <td>₹2,499</td>
+                  <td class="green">Delivered</td>
+                </tr>
+                <tr>
+                  <td>Priya</td>
+                  <td>₹4,099</td>
+                  <td>Processing</td>
+                </tr>
+                <tr>
+                  <td>Amit</td>
+                  <td>₹1,299</td>
+                  <td>Shipped</td>
+                </tr>
+                <tr>
+                  <td>Neha</td>
+                  <td>₹3,799</td>
+                  <td class="green">Delivered</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Traffic + Items -->
+        <section class="row-two">
+
+          <div class="box">
+            <h3>Visitor Overview</h3>
+            <h2>8,432</h2>
+
+            <div class="chart">
+              <div style="height:30%"></div>
+              <div style="height:45%"></div>
+              <div style="height:40%"></div>
+              <div style="height:55%"></div>
+              <div style="height:65%"></div>
+              <div style="height:75%"></div>
+              <div style="height:90%"></div>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Best-Selling Items</h3>
+
+            <div class="table-scroll">
+              <table>
+                <tr>
+                  <th>Item</th>
+                  <th>Units Sold</th>
+                  <th>Growth</th>
+                </tr>
+                <tr>
+                  <td>Laptop Pro</td>
+                  <td>2,450</td>
+                  <td class="green">+12%</td>
+                </tr>
+                <tr>
+                  <td>Earbuds</td>
+                  <td>1,992</td>
+                  <td class="green">+9%</td>
+                </tr>
+                <tr>
+                  <td>Smart Watch</td>
+                  <td>1,203</td>
+                  <td class="green">+7%</td>
+                </tr>
+                <tr>
+                  <td>Backpack</td>
+                  <td>982</td>
+                  <td class="green">+4%</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
